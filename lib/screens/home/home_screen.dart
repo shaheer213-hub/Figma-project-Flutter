@@ -5,6 +5,7 @@ class HomeScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(28),
@@ -18,7 +19,7 @@ class HomeScreen extends StatelessWidget {
           SizedBox(height: 4),
           Text(
             label,
-            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
           ),
         ],
       ),
@@ -52,16 +53,28 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: Colors.pink,
-              side: BorderSide(color: Colors.pink, width: 2),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+          SizedBox(
+            height: 36,
+            child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.pink,
+                side: BorderSide(color: Colors.pink, width: 2),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: 18),
+              ),
+              onPressed: () {},
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Visit now'),
+                  SizedBox(width: 12),
+                  Icon(Icons.arrow_forward, size: 18),
+                ],
               ),
             ),
-            onPressed: () {},
-            child: Text('Visit now →'),
           ),
         ],
       ),
@@ -92,7 +105,7 @@ class HomeScreen extends StatelessWidget {
                   title,
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                    fontSize: 20,
                     color: Colors.white,
                   ),
                 ),
@@ -101,16 +114,28 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: Colors.white,
-              side: BorderSide(color: Colors.white, width: 2),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+          SizedBox(
+            height: 36,
+            child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                side: BorderSide(color: Colors.white, width: 2),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: 18),
+              ),
+              onPressed: () {},
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(buttonText.replaceAll('→', '').trim()),
+                  SizedBox(width: 12),
+                  Icon(Icons.arrow_forward, size: 18),
+                ],
               ),
             ),
-            onPressed: () {},
-            child: Text(buttonText),
           ),
         ],
       ),
@@ -148,16 +173,28 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: Colors.white,
-              side: BorderSide(color: Colors.white, width: 2),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+          SizedBox(
+            height: 36,
+            child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                side: BorderSide(color: Colors.white, width: 2),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: 18),
+              ),
+              onPressed: () {},
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Shop now'),
+                  SizedBox(width: 12),
+                  Icon(Icons.arrow_forward, size: 18),
+                ],
               ),
             ),
-            onPressed: () {},
-            child: Text('Shop now →'),
           ),
         ],
       ),
@@ -218,35 +255,37 @@ class HomeScreen extends StatelessWidget {
         padding: EdgeInsets.all(16),
         children: [
           // Category avatars
-          SizedBox(height: 24),
+          SizedBox(height: 16),
           SizedBox(
             height: 80,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              children: [
-                _categoryAvatar(
-                  'https://instagram.fkhi6-2.fna.fbcdn.net/v/t51.2885-19/553865218_17856123543533615_2320801922772834529_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fkhi6-2.fna.fbcdn.net&_nc_cat=111&_nc_oc=Q6cZ2QHtVZ3FlRcAZax6JSqmBzKv0vJpB2h7a2LT5eoOAUsg-omdR_dakrQdG0ED0KyC24k&_nc_ohc=1vaqXQJp4F8Q7kNvwEc20JO&_nc_gid=-GS4CY7m5qfkbDa6cUWUOA&edm=ALGbJPMBAAAA&ccb=7-5&oh=00_AfafbZSUAAMBQ1STjgs1FpVDggywwwtP8Rxh82rJ9656Jg&oe=68DC959A&_nc_sid=7d3ac5',
-                  'Beauty',
-                ),
-                SizedBox(width: 28),
-                _categoryAvatar(
-                  'https://instagram.fkhi6-2.fna.fbcdn.net/v/t51.2885-19/553500961_17856125280533615_3491856874821347000_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fkhi6-2.fna.fbcdn.net&_nc_cat=111&_nc_oc=Q6cZ2QFKNPdxJ7HdvZ-v31y7TC_Aofj-RZdDwVwEeEAkseOqeMbgTboq3ubzqKOyMwwH_9E&_nc_ohc=P7nw5-2eU7MQ7kNvwE3bnWO&_nc_gid=2Xx92Ty_Vd-CBJJu2L9iOA&edm=ALGbJPMBAAAA&ccb=7-5&oh=00_AfaETiDWEk9h8XLbeAfU9cO28oecGPo0rZFn8eM72ZaniQ&oe=68DC89A7&_nc_sid=7d3ac5',
-                  'Fashion',
-                ),
-                SizedBox(width: 28),
-                _categoryAvatar(
-                  'https://instagram.fkhi6-2.fna.fbcdn.net/v/t51.2885-19/554691119_17856125502533615_4374858073778091872_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fkhi6-2.fna.fbcdn.net&_nc_cat=111&_nc_oc=Q6cZ2QG2hwMyyiZYE3en2cRpnNbDUD_preRl0QmP5a4ATetYguH1oiRXwyRfKMJ50Eh-PLY&_nc_ohc=tpP7d7-9rQoQ7kNvwFE2pSD&_nc_gid=VrpYf2zomc24lGxIXjW9GA&edm=ALGbJPMBAAAA&ccb=7-5&oh=00_AfZ6GSGJUsDJHw1hlsxjnZkg2r_3CsTkwtPXXsvz5IBP4Q&oe=68DC862B&_nc_sid=7d3ac5',
-                  'Kids',
-                ),
-                SizedBox(width: 28),
-                _categoryAvatar(
-                  'https://instagram.fkhi6-2.fna.fbcdn.net/v/t51.2885-19/554468177_17856125634533615_5562289349672906878_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fkhi6-2.fna.fbcdn.net&_nc_cat=111&_nc_oc=Q6cZ2QHod1y4ly5sGMJKntcdh1JpXYBLO5u_XcNtcLFip8Z1EfkoeckPWKVE0am7FBbXZCA&_nc_ohc=ZvyC5AhnkS4Q7kNvwGCm18X&_nc_gid=gasKJztM7tLxEWWFZKfM8g&edm=ALGbJPMBAAAA&ccb=7-5&oh=00_AfZ2cEIf1sCzDrICSjbCfPxNtiOV85xlPyRGwsJHJEkmeQ&oe=68DC964E&_nc_sid=7d3ac5',
-                  'Mens',
-                ),
-              ],
+            child: Center(
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  _categoryAvatar(
+                    'https://instagram.fkhi6-2.fna.fbcdn.net/v/t51.2885-19/553865218_17856123543533615_2320801922772834529_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fkhi6-2.fna.fbcdn.net&_nc_cat=111&_nc_oc=Q6cZ2QHtVZ3FlRcAZax6JSqmBzKv0vJpB2h7a2LT5eoOAUsg-omdR_dakrQdG0ED0KyC24k&_nc_ohc=1vaqXQJp4F8Q7kNvwEc20JO&_nc_gid=-GS4CY7m5qfkbDa6cUWUOA&edm=ALGbJPMBAAAA&ccb=7-5&oh=00_AfafbZSUAAMBQ1STjgs1FpVDggywwwtP8Rxh82rJ9656Jg&oe=68DC959A&_nc_sid=7d3ac5',
+                    'Beauty',
+                  ),
+                  SizedBox(width: 28),
+                  _categoryAvatar(
+                    'https://instagram.fkhi6-2.fna.fbcdn.net/v/t51.2885-19/553500961_17856125280533615_3491856874821347000_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fkhi6-2.fna.fbcdn.net&_nc_cat=111&_nc_oc=Q6cZ2QFKNPdxJ7HdvZ-v31y7TC_Aofj-RZdDwVwEeEAkseOqeMbgTboq3ubzqKOyMwwH_9E&_nc_ohc=P7nw5-2eU7MQ7kNvwE3bnWO&_nc_gid=2Xx92Ty_Vd-CBJJu2L9iOA&edm=ALGbJPMBAAAA&ccb=7-5&oh=00_AfaETiDWEk9h8XLbeAfU9cO28oecGPo0rZFn8eM72ZaniQ&oe=68DC89A7&_nc_sid=7d3ac5',
+                    'Fashion',
+                  ),
+                  SizedBox(width: 28),
+                  _categoryAvatar(
+                    'https://instagram.fkhi6-2.fna.fbcdn.net/v/t51.2885-19/554691119_17856125502533615_4374858073778091872_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fkhi6-2.fna.fbcdn.net&_nc_cat=111&_nc_oc=Q6cZ2QG2hwMyyiZYE3en2cRpnNbDUD_preRl0QmP5a4ATetYguH1oiRXwyRfKMJ50Eh-PLY&_nc_ohc=tpP7d7-9rQoQ7kNvwFE2pSD&_nc_gid=VrpYf2zomc24lGxIXjW9GA&edm=ALGbJPMBAAAA&ccb=7-5&oh=00_AfZ6GSGJUsDJHw1hlsxjnZkg2r_3CsTkwtPXXsvz5IBP4Q&oe=68DC862B&_nc_sid=7d3ac5',
+                    'Kids',
+                  ),
+                  SizedBox(width: 28),
+                  _categoryAvatar(
+                    'https://instagram.fkhi6-2.fna.fbcdn.net/v/t51.2885-19/554468177_17856125634533615_5562289349672906878_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fkhi6-2.fna.fbcdn.net&_nc_cat=111&_nc_oc=Q6cZ2QHod1y4ly5sGMJKntcdh1JpXYBLO5u_XcNtcLFip8Z1EfkoeckPWKVE0am7FBbXZCA&_nc_ohc=ZvyC5AhnkS4Q7kNvwGCm18X&_nc_gid=gasKJztM7tLxEWWFZKfM8g&edm=ALGbJPMBAAAA&ccb=7-5&oh=00_AfZ2cEIf1sCzDrICSjbCfPxNtiOV85xlPyRGwsJHJEkmeQ&oe=68DC964E&_nc_sid=7d3ac5',
+                    'Mens',
+                  ),
+                ],
+              ),
             ),
           ),
-          SizedBox(height: 30),
+          SizedBox(height: 40),
           // Offer card
           Container(
             padding: EdgeInsets.all(24),
@@ -347,16 +386,28 @@ class HomeScreen extends StatelessWidget {
                           Text("Summer' 25 Collections"),
                         ],
                       ),
-                      OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.pink,
-                          side: BorderSide(color: Colors.pink, width: 2),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                      SizedBox(
+                        height: 36,
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.pink,
+                            side: BorderSide(color: Colors.pink, width: 2),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            padding: EdgeInsets.symmetric(horizontal: 18),
+                          ),
+                          onPressed: () {},
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text('View all'),
+                              SizedBox(width: 12),
+                              Icon(Icons.arrow_forward, size: 18),
+                            ],
                           ),
                         ),
-                        onPressed: () {},
-                        child: Text('View all →'),
                       ),
                     ],
                   ),
